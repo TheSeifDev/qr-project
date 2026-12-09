@@ -33,12 +33,15 @@ describe("NavLinks", () => {
       }
       
       // Skip [lang] routes (they're handled by i18n)
-      if (normalizedPage.startsWith("/[lang]") || normalizedPage === "/:lang") {
+      if (normalizedPage.startsWith("/[lang]") || normalizedPage.startsWith("/:lang")) {
         continue;
       }
       
+      // Remove /[lang] prefix for comparison (pages are under /[lang] but nav links don't include it)
+      const pageWithoutLang = normalizedPage.replace(/^\/:lang/, "");
+      
       // Check if page is in nav
-      if (!normalizedNavHrefs.has(normalizedPage)) {
+      if (!normalizedNavHrefs.has(pageWithoutLang)) {
         orphans.push(page);
       }
     }

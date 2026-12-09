@@ -2,6 +2,7 @@ import { QrCode } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/landing/Hero";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { Generator } from "@/components/generator/Generator";
 import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -21,6 +22,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         />
         <Generator dict={dict.generator} />
       </main>
+      <SiteFooter locale={lang} />
     </>
   );
 }

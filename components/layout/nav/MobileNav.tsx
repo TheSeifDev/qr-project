@@ -10,7 +10,12 @@ export function MobileNav({ locale }: { locale: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
-  const readyLinks = NAV_LINKS.filter((link) => link.ready);
+  const headerLinks = NAV_LINKS.filter(
+    (link) => link.placement === "header" && link.ready
+  );
+  const footerLinks = NAV_LINKS.filter(
+    (link) => link.placement === "footer" && link.ready
+  );
 
   const handleClose = () => setOpen(false);
 
@@ -40,7 +45,8 @@ export function MobileNav({ locale }: { locale: string }) {
             </div>
 
             <nav aria-label="Mobile navigation" className="mt-8 flex flex-col gap-4">
-              {readyLinks.map((link) => {
+              {/* Primary header links */}
+              {headerLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
                   <Link
@@ -56,6 +62,24 @@ export function MobileNav({ locale }: { locale: string }) {
                   </Link>
                 );
               })}
+
+              {/* Secondary footer links */}
+              {footerLinks.length > 0 && (
+                <div className="mt-8 border-t-2 border-ink/50 pt-8">
+                  <div className="flex flex-wrap gap-2">
+                    {footerLinks.map((link) => (
+                      <Link
+                        key={link.id}
+                        href={link.href}
+                        onClick={handleClose}
+                        className="rounded-lg border-2 border-ink bg-paper/10 px-4 py-2 text-sm font-bold uppercase text-paper hover:bg-mint hover:text-ink"
+                      >
+                        {link.label[locale as "en" | "ar"]}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
             </nav>
 
             <div className="mt-auto">

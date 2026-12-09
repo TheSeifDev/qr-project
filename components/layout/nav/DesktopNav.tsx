@@ -7,12 +7,16 @@ import { NAV_LINKS } from "./NavLinks";
 export function DesktopNav({ locale }: { locale: string }) {
   const pathname = usePathname();
 
-  const readyLinks = NAV_LINKS.filter((link) => link.ready && !link.group);
-  const toolLinks = NAV_LINKS.filter((link) => link.group === "tools" && link.ready);
+  const headerLinks = NAV_LINKS.filter(
+    (link) => link.placement === "header" && link.ready && !link.group
+  );
+  const toolLinks = NAV_LINKS.filter(
+    (link) => link.placement === "header" && link.ready && link.group === "tools"
+  );
 
   return (
     <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1">
-      {readyLinks.map((link) => {
+      {headerLinks.map((link) => {
         const isActive = pathname === link.href || (link.href.startsWith("/#") && pathname === "/");
         return (
           <Link
