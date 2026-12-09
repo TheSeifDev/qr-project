@@ -16,6 +16,9 @@ export function useQrCodeStyling(options: UseQrCodeStylingOptions = {}) {
   useEffect(() => {
     if (!qrRef.current) return;
 
+    // Clear previous QR
+    qrRef.current.innerHTML = "";
+
     const qr = new QRCodeStyling({
       width: 300,
       height: 300,

@@ -141,7 +141,7 @@ export const vcardPayload = {
 
 export type PayloadType = "url" | "text" | "email" | "phone" | "sms" | "wifi" | "vcard";
 
-export const PAYLOADS: Record<PayloadType, { schema: z.ZodTypeAny; build: (data: unknown, ecl: ErrorCorrectionLevel) => string }> = {
+export const PAYLOADS: Record<PayloadType, { schema: z.ZodTypeAny; build: (data: any, ecl: ErrorCorrectionLevel) => string }> = {
   url: urlPayload,
   text: textPayload,
   email: emailPayload,

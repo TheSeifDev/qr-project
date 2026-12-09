@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPayload } from ".";
+import { buildPayload, type PayloadType } from ".";
 
 describe("buildPayload", () => {
   it("builds a URL payload", () => {
