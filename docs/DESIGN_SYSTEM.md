@@ -25,6 +25,7 @@ const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 const plexArabic = IBM_Plex_Sans_Arabic({
@@ -45,7 +46,7 @@ Expose them as one stack in `app/globals.css` (Tailwind v4 shown; on v3 set `fon
 }
 ```
 
-Montserrat has no Arabic glyphs, so the browser falls back to IBM Plex Sans Arabic per character. Mixed Arabic/English text works without extra code. Tight letter-spacing only on Latin uppercase headlines; never on Arabic (it breaks letter joining).
+Montserrat has no Arabic glyphs, so the browser falls back to IBM Plex Sans Arabic per character. Mixed Arabic/English text works without extra code. Keep `adjustFontFallback: false` on Montserrat: the default generated "Montserrat Fallback" face is local Arial, which has Arabic glyphs and would render all Arabic text in Arial instead of Plex. Tight letter-spacing only on Latin uppercase headlines; never on Arabic (it breaks letter joining).
 
 ## Shapes
 Radius 24–32px on cards. 2–3px dark borders and hard offset shadows on inputs/buttons. Pink pill tag rotated -5°.
