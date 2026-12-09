@@ -53,8 +53,9 @@ describe("NavLinks", () => {
     const appDir = join(process.cwd(), "app");
     const pages = getPages(appDir);
     
+    // Remove /[lang] prefix from pages (nav links don't include it)
     const normalizedPages = new Set(
-      pages.map((page) => normalizeHref(page))
+      pages.map((page) => normalizeHref(page).replace(/^\/:lang/, ""))
     );
     
     const deadLinks: string[] = [];
