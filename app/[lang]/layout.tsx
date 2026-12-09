@@ -42,7 +42,15 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       data-scroll-behavior="smooth"
       className={`${montserrat.variable} ${plexArabic.variable}`}
     >
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:border-2 focus:border-ink focus:bg-mint focus:px-4 focus:py-2 focus:font-bold focus:text-ink"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }
