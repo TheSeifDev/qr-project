@@ -68,7 +68,7 @@ describe("buildPayload", () => {
   });
 
   it("rejects unknown type", () => {
-    const result = buildPayload("unknown" as any, {}, "L");
+    const result = buildPayload("unknown" as unknown as PayloadType, {}, "L");
     expect(result.ok).toBe(false);
   });
 });
