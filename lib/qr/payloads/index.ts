@@ -141,14 +141,19 @@ export const vcardPayload = {
 
 export type PayloadType = "url" | "text" | "email" | "phone" | "sms" | "wifi" | "vcard";
 
-export const PAYLOADS: Record<PayloadType, { schema: z.ZodTypeAny; build: (data: unknown, ecl: ErrorCorrectionLevel) => string }> = {
-  url: urlPayload,
-  text: textPayload,
-  email: emailPayload,
-  phone: phonePayload,
-  sms: smsPayload,
-  wifi: wifiPayload,
-  vcard: vcardPayload,
+type PayloadEntry = {
+  schema: z.ZodTypeAny;
+  build: (data: unknown, ecl: ErrorCorrectionLevel) => string;
+};
+
+export const PAYLOADS: Record<PayloadType, PayloadEntry> = {
+  url: urlPayload as PayloadEntry,
+  text: textPayload as PayloadEntry,
+  email: emailPayload as PayloadEntry,
+  phone: phonePayload as PayloadEntry,
+  sms: smsPayload as PayloadEntry,
+  wifi: wifiPayload as PayloadEntry,
+  vcard: vcardPayload as PayloadEntry,
 };
 
 export function buildPayload(type: PayloadType, data: unknown, ecl: ErrorCorrectionLevel): { ok: true; data: string } | { ok: false; error: string } {
