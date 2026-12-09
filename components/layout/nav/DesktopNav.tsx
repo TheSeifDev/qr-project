@@ -37,8 +37,8 @@ export function DesktopNav({ locale }: { locale: string }) {
           <button className="rounded-lg border-2 border-ink px-3 py-2 font-bold uppercase bg-transparent text-paper hover:-rotate-2 hover:text-mint">
             Tools
           </button>
-          <div className="absolute top-full mt-2 left-0 hidden group-hover:block">
-            <div className="rounded-lg border-2 border-ink bg-ink p-2 shadow-brutal">
+          <div className="absolute top-full left-0 hidden group-hover:block pt-0">
+            <div className="rounded-lg border-2 border-ink bg-ink p-2 shadow-brutal mt-1">
               {toolLinks.map((link) => (
                 <Link
                   key={link.id}
