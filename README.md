@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QR Studio
+
+Free, fast, ad-free QR code generator. Create styled QR codes for URLs, text, WiFi, contacts, and more. Download as PNG, SVG, or WebP.
+
+## Features
+
+- **7 QR types**: URL, text, email, phone, SMS, WiFi, vCard
+- **Live preview**: See your QR code update as you type
+- **Style customization**: Colors, dot styles, corner styles, size, margin, error correction
+- **Logo support**: Upload a logo (PNG, JPG, SVG, WebP up to 1MB)
+- **Multi-format export**: PNG, SVG, WebP
+- **Bilingual**: English and Arabic with RTL support
+- **Dynamic QR codes**: Create trackable QR codes with analytics (coming soon)
+
+## Tech Stack
+
+- **Framework**: Next.js 16.5 (App Router)
+- **Styling**: Tailwind CSS 4.3, shadcn/ui
+- **Fonts**: Montserrat (Latin), IBM Plex Sans Arabic (Arabic)
+- **Animation**: GSAP
+- **Database**: Neon Postgres with Drizzle ORM (Phase 3+)
+- **QR Generation**: qr-code-styling
+- **Validation**: zod
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Start dev server
+- `npm run build` — Production build
+- `npm run lint` — ESLint
+- `npm run typecheck` — TypeScript type checking
+- `npm test` — Run unit and component tests
+- `npm run test:e2e` — Run Playwright e2e tests
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  [lang]/          # i18n routes (en, ar)
+  api/qr/          # Dynamic QR creation API
+  r/[slug]/        # Redirect endpoint
+components/
+  generator/       # QR generator UI
+  landing/         # Hero, header, decorations
+  qr/              # QR card component
+  ui/              # shadcn components
+lib/
+  db/              # Database schema and client
+  i18n/            # Internationalization
+  qr/              # QR logic (payloads, validation, contrast)
+docs/              # Design system, architecture, security
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
